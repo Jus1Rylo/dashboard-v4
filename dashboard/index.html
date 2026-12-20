@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1d332c">
+  <meta name="description" content="A local-first, interactive build roadmap for Portfolio V4. Plan phases, track steps, save notes and copy component-specific AI build prompts.">
+  <title>Fieldnotes — Portfolio V4 Build Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to build steps</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Build roadmap">
+      <div id="sidebar-content" class="sidebar-content"></div>
+    </aside>
+    <main class="main" id="main-content">
+      <div class="main-inner">
+        <header class="topbar">
+          <div class="breadcrumb"><strong>PORTFOLIO V4</strong><span>/</span> WORKSPACE</div>
+          <div class="topbar-actions">
+            <span class="save-indicator" id="save-indicator" aria-live="polite">Connected to repository</span>
+            <button type="button" class="text-button" id="export-progress" title="Download a JSON backup of your progress" aria-label="Export progress backup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span>Export backup</span></button>
+            <button type="button" class="text-button text-button--quiet" id="import-progress" title="Restore a previous JSON backup" aria-label="Import progress backup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/></svg><span>Import</span></button>
+            <input id="import-file" class="sr-only" type="file" accept=".json,application/json" aria-label="Choose dashboard progress JSON backup">
+          </div>
+        </header>
+        <div class="sync-banner" id="sync-banner" role="alert" hidden><span id="sync-message">Repository was updated.</span><div class="sync-actions"><button id="refresh-repo" type="button">Refresh repository</button><button id="retry-change" type="button" hidden>Reload & retry my edit</button></div></div>
+        <div class="mobile-phase-wrap"><label for="mobile-phase" class="sr-only">Choose build phase</label><select id="mobile-phase" aria-label="Choose build phase"></select></div>
+        <section class="hero" aria-label="Overall build progress">
+          <div class="hero-upper">
+            <div class="hero-copy">
+              <div class="hero-kicker"><span class="signal"></span> THE CREATIVE BUILD ROADMAP</div>
+              <h1>Build with <em>intention.</em></h1>
+              <p class="hero-description">From first decision to final deployment. A focused workspace to design, build, and finish a portfolio worth showing.</p>
+            </div>
+            <div class="hero-score"><strong id="progress-percent">0%</strong><span>COMPLETE</span></div>
+          </div>
+          <div class="hero-bottom"><div class="progress-track" role="progressbar" aria-label="Overall build completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="overall-bar"></span></div>
+            <div class="progress-bottom"><strong id="progress-descriptor">0 build steps completed</strong><span>STATUS: IN THE MAKING</span></div>
+          </div>
+        </section>
+        <div class="stats-strip" aria-label="Build statistics">
+          <div class="stat"><strong class="stat-value" id="progress-done">0</strong><span class="stat-label">Steps done</span></div>
+          <div class="stat"><strong class="stat-value" id="progress-active">0</strong><span class="stat-label">In progress</span></div>
+          <div class="stat"><strong class="stat-value" id="progress-checks">0/0</strong><span class="stat-label">Checks complete</span></div>
+          <div class="stat-note"><div class="stat-note-copy"><span>YOUR NEXT MOVE</span><strong id="next-step-label">Audit and protect the baseline</strong></div><span class="stat-note-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+        </div>
+        <section class="recent-activity" id="recent-activity" aria-label="Recent repository updates" hidden></section>
+        <section class="panel" id="build-panel" aria-label="Build step checklist"><div id="panel-header"></div>
+          <div class="results-bar"><span id="results-label">0 STEPS SHOWN</span><span class="list-micro">Select a step to work through its checklist</span></div>
+          <div id="cards-root"></div>
+        </section>
+        <footer class="app-footer"><span><strong>FIELDNOTES.</strong> A small system for doing good work.</span><div><span>Progress is saved in this repository.</span><button type="button" id="reset-progress">Reset progress statuses</button></div></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" role="status" id="toast" aria-live="polite"></div>
+  <dialog class="prompt-dialog" id="prompt-dialog" aria-labelledby="prompt-modal-title">
+    <div class="modal-header"><div><p>COMPONENT-SPECIFIC AGENT PROMPT</p><h2 id="prompt-modal-title">Build prompt</h2></div><button type="button" id="modal-close" class="modal-close" aria-label="Close prompt preview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+    <div class="modal-body"><p class="modal-hint">Read or edit this prompt before pasting it into your coding assistant.</p><label for="prompt-modal-text" class="sr-only">Component prompt</label><textarea id="prompt-modal-text" spellcheck="false"></textarea><div class="modal-actions"><button type="button" class="copy-button" id="modal-copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg> Copy prompt</button></div></div>
+  </dialog>
+  <dialog class="prompt-dialog review-dialog" id="review-dialog" aria-labelledby="review-title">
+    <form id="review-form" class="review-form"><div class="modal-header"><div><p>HUMAN IMPLEMENTATION REVIEW</p><h2 id="review-title">Review task</h2></div><button type="button" id="review-cancel" class="modal-close" aria-label="Cancel review">✕</button></div>
+      <div class="modal-body"><p id="review-message" class="modal-hint">Review the implementation and verification evidence.</p><label for="review-notes" class="review-field-label">Review decision / requested changes</label><textarea id="review-notes" maxlength="3000" rows="4" placeholder="Optional for approval; required when requesting changes…"></textarea><div class="modal-actions"><button class="copy-button" type="submit">Save human review to repository</button></div></div>
+    </form>
+  </dialog>
+  <dialog class="prompt-dialog commit-dialog" id="commit-dialog" aria-label="Commit inspection"><div class="modal-header"><div><p>REPOSITORY EVIDENCE</p><h2>Git commit</h2></div><button type="button" id="commit-close" class="modal-close" aria-label="Close commit details">✕</button></div><div class="modal-body" id="commit-content"></div></dialog>
+</body>
+</html>

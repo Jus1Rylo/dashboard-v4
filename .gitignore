@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+*.log
+dashboard/*.tmp
+dashboard/progress.json.lock
