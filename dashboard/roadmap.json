@@ -1,904 +1,904 @@
 {
-  "schemaVersion": 1,
-  "project": {
-    "name": "Portfolio V4",
-    "role": "Personal design & development portfolio",
-    "audience": "Recruiters, collaborators, and potential clients",
-    "stack": "Semantic HTML5, modern CSS, and vanilla JavaScript (ES6+)",
-    "creativeDirection": "Contemporary editorial × creative technology × architectural minimalism",
-    "colors": "#F1EEE6, #E8E5DB, #202722, #39423A, #E95531, #F9F7F1",
-    "fonts": "Geist, Geist Mono, and a restrained editorial italic serif",
-    "guardrails": "Keep V2 and V3 untouched. Build V4 separately. Preserve working features and the optional 3D tour. No fabricated projects, metrics, awards, or outcomes."
-  },
-  "phases": [
-    {
-      "id": "architecture",
-      "short": "FOUNDATION",
-      "name": "Architecture & Setup",
-      "sub": "Make the right decisions before building.",
-      "description": "Establish a safe working copy, confirm the stack, organise the project, and verify the content."
-    },
-    {
-      "id": "design",
-      "short": "SYSTEM",
-      "name": "Design System",
-      "sub": "Give every choice a reason.",
-      "description": "Define the visual language and reusable rules that keep the experience coherent."
-    },
-    {
-      "id": "layout",
-      "short": "SKELETON",
-      "name": "Core Layout",
-      "sub": "Build the structure once, well.",
-      "description": "Create the document foundation, site navigation, responsive containers, and global utilities."
-    },
-    {
-      "id": "sections",
-      "short": "EXPERIENCE",
-      "name": "Page Sections",
-      "sub": "Turn structure into narrative.",
-      "description": "Build the homepage as a sequence of purposeful, distinct but coherent experiences."
-    },
-    {
-      "id": "cases",
-      "short": "STORYTELLING",
-      "name": "Project Case Studies",
-      "sub": "Let the work do the talking.",
-      "description": "Turn projects into credible, navigable case studies instead of decorative thumbnails."
-    },
-    {
-      "id": "qa",
-      "short": "SHIP",
-      "name": "Polish & QA",
-      "sub": "Finish at a professional standard.",
-      "description": "Validate usability, accessibility, speed, functionality, and release readiness."
-    }
-  ],
-  "steps": [
-    {
-      "id": "arch-audit",
-      "phase": "architecture",
-      "title": "Audit and protect the baseline",
-      "summary": "Understand V3 before changing a single thing.",
-      "output": "Baseline + safe V4 copy",
-      "tasks": [
-        {
-          "id": "arch-audit-01",
-          "text": "Inventory V3 pages, scripts, styles, media and existing interactions"
-        },
-        {
-          "id": "arch-audit-02",
-          "text": "Record working navigation, 3D tour, project links and known limitations"
-        },
-        {
-          "id": "arch-audit-03",
-          "text": "Create an independent portfolio-v4 directory; leave V2 and V3 intact"
-        },
-        {
-          "id": "arch-audit-04",
-          "text": "Document the starting state and a rollback path"
-        }
-      ],
-      "brief": "Inspect the existing portfolio V3 in full. Capture its strengths, weak points and current behaviour. Establish an independent V4 working directory without altering V2/V3. Create a concise baseline checklist and identify fragile dependencies.",
-      "dependencies": []
-    },
-    {
-      "id": "arch-files",
-      "phase": "architecture",
-      "title": "Set up folders and asset inventory",
-      "summary": "A small, clear structure that stays understandable.",
-      "output": "Project file structure",
-      "tasks": [
-        {
-          "id": "arch-files-01",
-          "text": "Create index.html, projects/ and an organised assets/ directory"
-        },
-        {
-          "id": "arch-files-02",
-          "text": "Create css/ and js/ with only useful logical modules"
-        },
-        {
-          "id": "arch-files-03",
-          "text": "Identify image, model, icon and font files actually used"
-        },
-        {
-          "id": "arch-files-04",
-          "text": "Check relative paths for both local preview and static hosting"
-        }
-      ],
-      "brief": "Design and implement a lean file structure for a static multi-page portfolio. Keep case-study pages under projects/, assets grouped by purpose, and CSS/JS modular only where this aids maintenance. Verify every path.",
-      "dependencies": [
-        "arch-audit"
-      ]
-    },
-    {
-      "id": "arch-stack",
-      "phase": "architecture",
-      "title": "Confirm technology and dependencies",
-      "summary": "Choose simplicity deliberately, not by default.",
-      "output": "Recorded technical decisions",
-      "tasks": [
-        {
-          "id": "arch-stack-01",
-          "text": "Use semantic HTML, modern CSS and vanilla ES6+ as the baseline"
-        },
-        {
-          "id": "arch-stack-02",
-          "text": "Assess existing 3D code before adding any animation or rendering library"
-        },
-        {
-          "id": "arch-stack-03",
-          "text": "Record that database and authentication are unnecessary for this static site"
-        },
-        {
-          "id": "arch-stack-04",
-          "text": "Choose an appropriate static hosting and local preview workflow"
-        }
-      ],
-      "brief": "Audit technical needs and record the rationale for a static HTML/CSS/JavaScript stack. Do not introduce React, a database, authentication, or heavyweight animation libraries without a proven requirement. Identify a local test and deployment workflow.",
-      "dependencies": [
-        "arch-audit"
-      ]
-    },
-    {
-      "id": "arch-content",
-      "phase": "architecture",
-      "title": "Map routes and verify the content",
-      "summary": "A trustworthy portfolio needs real evidence.",
-      "output": "Sitemap + verified content register",
-      "tasks": [
-        {
-          "id": "arch-content-01",
-          "text": "Confirm homepage sections and main navigation destinations"
-        },
-        {
-          "id": "arch-content-02",
-          "text": "Confirm four project entries and available project materials"
-        },
-        {
-          "id": "arch-content-03",
-          "text": "Verify contact details, social links and external project URLs"
-        },
-        {
-          "id": "arch-content-04",
-          "text": "Flag unknown claims, missing case-study assets and broken links"
-        }
-      ],
-      "brief": "Create a content inventory and sitemap for Portfolio V4: home, project index, four case studies, work/about/expertise/3D/contact. Use only real source material from the repository. Never fabricate client details, figures or results.",
-      "dependencies": [
-        "arch-audit"
-      ]
-    },
-    {
-      "id": "design-color",
-      "phase": "design",
-      "title": "Define colour tokens",
-      "summary": "A small palette with clearly defined jobs.",
-      "output": "Semantic colour system",
-      "tasks": [
-        {
-          "id": "design-color-01",
-          "text": "Audit the proposed palette: #F1EEE6, #E8E5DB, #202722, #39423A, #E95531 and #F9F7F1"
-        },
-        {
-          "id": "design-color-02",
-          "text": "Define semantic --color-* variables for text, surfaces, borders and accent"
-        },
-        {
-          "id": "design-color-03",
-          "text": "Set hover, focus, selected and disabled colour states"
-        },
-        {
-          "id": "design-color-04",
-          "text": "Check essential foreground/background combinations for contrast"
-        }
-      ],
-      "brief": "Create a semantic CSS token system based on the proposed warm neutrals, dark green-charcoal ink and sparing burnt-orange accent. Map each colour to an explicit role, review contrast and avoid trend-driven gradients.",
-      "dependencies": [
-        "arch-stack"
-      ]
-    },
-    {
-      "id": "design-type",
-      "phase": "design",
-      "title": "Create the typography system",
-      "summary": "Editorial personality without losing clarity.",
-      "output": "Type scale + rhythm",
-      "tasks": [
-        {
-          "id": "design-type-01",
-          "text": "Confirm available Geist, Geist Mono and editorial serif font assets/licences"
-        },
-        {
-          "id": "design-type-02",
-          "text": "Define fluid headings with clamp() and readable paragraph widths"
-        },
-        {
-          "id": "design-type-03",
-          "text": "Establish heading, body, eyebrow, caption and metadata styles"
-        },
-        {
-          "id": "design-type-04",
-          "text": "Test hierarchy, line breaks, tracking and readability on mobile"
-        }
-      ],
-      "brief": "Implement a restrained type system using Geist as primary, Geist Mono for metadata and a sparingly used editorial italic serif. Prefer locally available fonts and sensible fallbacks. Create deliberate fluid type scales and avoid generic oversized headlines.",
-      "dependencies": [
-        "arch-stack"
-      ]
-    },
-    {
-      "id": "design-grid",
-      "phase": "design",
-      "title": "Set grid and spacing rules",
-      "summary": "Controlled rhythm; no repetitive template feel.",
-      "output": "Responsive layout tokens",
-      "tasks": [
-        {
-          "id": "design-grid-01",
-          "text": "Define spacing tokens and consistent content widths"
-        },
-        {
-          "id": "design-grid-02",
-          "text": "Establish desktop, tablet and phone layout behaviour"
-        },
-        {
-          "id": "design-grid-03",
-          "text": "Choose intentional section paddings and image aspect ratios"
-        },
-        {
-          "id": "design-grid-04",
-          "text": "Audit asymmetry, alignment and empty space at multiple widths"
-        }
-      ],
-      "brief": "Build responsive grid and spacing primitives that permit art-directed compositions without arbitrary magic numbers. Define max-width containers, gutters, spacing scale, breakpoints and media ratios. Test at common and in-between viewport widths.",
-      "dependencies": [
-        "design-color",
-        "design-type"
-      ]
-    },
-    {
-      "id": "design-components",
-      "phase": "design",
-      "title": "Specify components and motion rules",
-      "summary": "Reusable behaviour, distinctive compositions.",
-      "output": "Component conventions",
-      "tasks": [
-        {
-          "id": "design-components-01",
-          "text": "Define links, buttons, labels, image treatments and focus states"
-        },
-        {
-          "id": "design-components-02",
-          "text": "Document component naming and CSS organisation"
-        },
-        {
-          "id": "design-components-03",
-          "text": "Set easing, duration and reduced-motion conventions"
-        },
-        {
-          "id": "design-components-04",
-          "text": "Define hover, keyboard, touch and disabled interaction behaviour"
-        }
-      ],
-      "brief": "Create a concise component convention sheet for buttons, links, cards where genuinely useful, project previews and interactive controls. Specify restrained motion with prefers-reduced-motion support. Avoid needless card grids, glass effects and nonfunctional decoration.",
-      "dependencies": [
-        "design-color",
-        "design-type",
-        "design-grid"
-      ]
-    },
-    {
-      "id": "layout-document",
-      "phase": "layout",
-      "title": "Build the document foundation",
-      "summary": "Semantic HTML, metadata and a stable first paint.",
-      "output": "Functional base document",
-      "tasks": [
-        {
-          "id": "layout-document-01",
-          "text": "Create semantic landmarks: header, main and footer"
-        },
-        {
-          "id": "layout-document-02",
-          "text": "Add viewport, page title, description and basic social metadata"
-        },
-        {
-          "id": "layout-document-03",
-          "text": "Load fonts and CSS efficiently with safe fallbacks"
-        },
-        {
-          "id": "layout-document-04",
-          "text": "Add skip link and establish keyboard-visible focus styles"
-        }
-      ],
-      "brief": "Build or refactor the HTML foundation of the static portfolio with correct document semantics, metadata, accessible landmarks and efficient resource loading. Keep it functional with JavaScript disabled where feasible.",
-      "dependencies": [
-        "arch-files",
-        "design-color",
-        "design-type"
-      ]
-    },
-    {
-      "id": "layout-header",
-      "phase": "layout",
-      "title": "Header / responsive navigation",
-      "summary": "Fast orientation without visual noise.",
-      "output": "Working global navigation",
-      "tasks": [
-        {
-          "id": "layout-header-01",
-          "text": "Add personal mark or wordmark linked to the homepage"
-        },
-        {
-          "id": "layout-header-02",
-          "text": "Provide Work, About and Contact anchors/routes"
-        },
-        {
-          "id": "layout-header-03",
-          "text": "Implement an accessible mobile menu with aria-expanded and Escape handling"
-        },
-        {
-          "id": "layout-header-04",
-          "text": "Support visible focus, active states and reliable touch targets"
-        },
-        {
-          "id": "layout-header-05",
-          "text": "Use sticky or fixed behaviour only if it improves navigation"
-        }
-      ],
-      "brief": "Implement the complete site header and navigation. Prioritise good information architecture, elegant spacing, focus indicators, accessible mobile menu toggling and proper aria-expanded/aria-controls. Avoid scroll-lock bugs and inaccessible animated menus.",
-      "dependencies": [
-        "layout-document",
-        "design-components"
-      ]
-    },
-    {
-      "id": "layout-shell",
-      "phase": "layout",
-      "title": "Global containers and section rhythm",
-      "summary": "A dependable frame for bolder individual sections.",
-      "output": "Page shell + section layout",
-      "tasks": [
-        {
-          "id": "layout-shell-01",
-          "text": "Create site-wide container, gutter and section utilities"
-        },
-        {
-          "id": "layout-shell-02",
-          "text": "Set scroll targets and anchor offset behaviour"
-        },
-        {
-          "id": "layout-shell-03",
-          "text": "Prevent accidental horizontal overflow and layout shifts"
-        },
-        {
-          "id": "layout-shell-04",
-          "text": "Test mixed text/image compositions and reusable section spacing"
-        }
-      ],
-      "brief": "Create a responsive page shell and layout primitives for the homepage and case-study pages, favouring fluid CSS grid, predictable gutters and semantic sections. Avoid forcing every section into the same visual template.",
-      "dependencies": [
-        "layout-document",
-        "design-grid"
-      ]
-    },
-    {
-      "id": "layout-footer",
-      "phase": "layout",
-      "title": "Footer and global utilities",
-      "summary": "A clean ending that works everywhere.",
-      "output": "Footer + common utilities",
-      "tasks": [
-        {
-          "id": "layout-footer-01",
-          "text": "Add relevant socials, contact link and identity details"
-        },
-        {
-          "id": "layout-footer-02",
-          "text": "Implement a usable back-to-top option only if warranted"
-        },
-        {
-          "id": "layout-footer-03",
-          "text": "Ensure links are valid and external links are labelled appropriately"
-        },
-        {
-          "id": "layout-footer-04",
-          "text": "Review footer stacking and spacing on narrow screens"
-        }
-      ],
-      "brief": "Implement a concise, well-composed footer shared by the homepage and project pages. Ensure live links, good contrast, appropriate external-link behaviour and elegant responsive spacing. Avoid filler navigation.",
-      "dependencies": [
-        "layout-header",
-        "layout-shell"
-      ]
-    },
-    {
-      "id": "section-hero",
-      "phase": "sections",
-      "title": "Hero — the first impression",
-      "summary": "State who you are, what you do, and why it matters.",
-      "output": "Art-directed hero",
-      "tasks": [
-        {
-          "id": "section-hero-01",
-          "text": "Write a specific headline grounded in verified professional identity"
-        },
-        {
-          "id": "section-hero-02",
-          "text": "Create a memorable editorial composition and considered imagery"
-        },
-        {
-          "id": "section-hero-03",
-          "text": "Add a clear route to selected work"
-        },
-        {
-          "id": "section-hero-04",
-          "text": "Check above-the-fold balance across desktop and mobile"
-        },
-        {
-          "id": "section-hero-05",
-          "text": "Keep motion and 3D subordinate to clarity"
-        }
-      ],
-      "brief": "Design and implement an original editorial hero for a design/development portfolio. Avoid generic copy like “Crafting Digital Experiences.” Communicate the verified owner identity, area of work and next action. Be visually distinctive without relying on distracting 3D or animation.",
-      "dependencies": [
-        "layout-header",
-        "layout-shell",
-        "design-type"
-      ]
-    },
-    {
-      "id": "section-work",
-      "phase": "sections",
-      "title": "Selected work showcase",
-      "summary": "Lead with evidence, not decoration.",
-      "output": "Project previews + links",
-      "tasks": [
-        {
-          "id": "section-work-01",
-          "text": "Choose and order strongest verified projects"
-        },
-        {
-          "id": "section-work-02",
-          "text": "Create strong preview compositions using real assets"
-        },
-        {
-          "id": "section-work-03",
-          "text": "Show project title, role, category and year where verified"
-        },
-        {
-          "id": "section-work-04",
-          "text": "Link previews to functional case-study routes"
-        },
-        {
-          "id": "section-work-05",
-          "text": "Verify image quality, loading and keyboard interaction"
-        }
-      ],
-      "brief": "Build the homepage selected work section with project-first storytelling. Use real project assets, avoid repetitive card templates and make each preview clearly navigable to its case study. Do not invent roles, years or outcomes.",
-      "dependencies": [
-        "arch-content",
-        "layout-shell",
-        "design-components"
-      ]
-    },
-    {
-      "id": "section-about",
-      "phase": "sections",
-      "title": "About and point of view",
-      "summary": "Let the person behind the work come through.",
-      "output": "Personal introduction",
-      "tasks": [
-        {
-          "id": "section-about-01",
-          "text": "Write an authentic introduction from existing source material"
-        },
-        {
-          "id": "section-about-02",
-          "text": "Express a specific design/development philosophy"
-        },
-        {
-          "id": "section-about-03",
-          "text": "Use an original, restrained editorial composition"
-        },
-        {
-          "id": "section-about-04",
-          "text": "Check readable line lengths and accessibility"
-        }
-      ],
-      "brief": "Build a visually confident About section with authentic biographical information, no invented credentials and a restrained layout. Avoid the predictable headshot-left/paragraph-right composition unless clearly justified.",
-      "dependencies": [
-        "arch-content",
-        "layout-shell"
-      ]
-    },
-    {
-      "id": "section-expertise",
-      "phase": "sections",
-      "title": "Expertise and capabilities",
-      "summary": "Be specific about the work you can actually do.",
-      "output": "Capabilities overview",
-      "tasks": [
-        {
-          "id": "section-expertise-01",
-          "text": "List verified design, front-end and creative-tech capabilities"
-        },
-        {
-          "id": "section-expertise-02",
-          "text": "Group abilities into useful disciplines rather than skill percentages"
-        },
-        {
-          "id": "section-expertise-03",
-          "text": "Connect expertise to relevant project examples"
-        },
-        {
-          "id": "section-expertise-04",
-          "text": "Maintain a compact, readable mobile layout"
-        }
-      ],
-      "brief": "Implement an expertise section that communicates authentic capabilities and how they translate into practical outcomes. Avoid progress bars, unverified skill claims, technology-logo clutter and repetitive marketing copy.",
-      "dependencies": [
-        "arch-content",
-        "layout-shell"
-      ]
-    },
-    {
-      "id": "section-tour",
-      "phase": "sections",
-      "title": "Optional interactive 3D tour",
-      "summary": "Keep a signature interaction optional and reliable.",
-      "output": "Optional immersive experience",
-      "tasks": [
-        {
-          "id": "section-tour-01",
-          "text": "Inspect and preserve the working V3 tour implementation"
-        },
-        {
-          "id": "section-tour-02",
-          "text": "Offer clear enter, exit and fallback controls"
-        },
-        {
-          "id": "section-tour-03",
-          "text": "Keep keyboard, touch and reduced-motion users supported"
-        },
-        {
-          "id": "section-tour-04",
-          "text": "Guard against excessive CPU/GPU use and broken rendering"
-        },
-        {
-          "id": "section-tour-05",
-          "text": "Ensure the portfolio is fully usable without the tour"
-        }
-      ],
-      "brief": "Refine the existing V3 interactive 3D portfolio tour as an optional enhancement. Do not rebuild it from scratch without a reason. Support exit and fallback paths, performance constraints, keyboard/touch interaction and reduced-motion settings.",
-      "dependencies": [
-        "arch-audit",
-        "layout-shell"
-      ]
-    },
-    {
-      "id": "section-contact",
-      "phase": "sections",
-      "title": "Contact, CTA and closing moment",
-      "summary": "Make the next action impossible to miss.",
-      "output": "Working contact section",
-      "tasks": [
-        {
-          "id": "section-contact-01",
-          "text": "Create a specific closing call to action"
-        },
-        {
-          "id": "section-contact-02",
-          "text": "Add a working mailto link and verified social destinations"
-        },
-        {
-          "id": "section-contact-03",
-          "text": "Ensure accessible hover/focus and generous touch targets"
-        },
-        {
-          "id": "section-contact-04",
-          "text": "Give the final section a memorable but restrained composition"
-        }
-      ],
-      "brief": "Design and build a concise contact section and closing CTA. Use verified contact links. Prioritise a strong typographic composition and real usability over an unnecessary form or decorative motion.",
-      "dependencies": [
-        "layout-footer",
-        "arch-content"
-      ]
-    },
-    {
-      "id": "case-index",
-      "phase": "cases",
-      "title": "Project directory and navigation",
-      "summary": "Make every project easy to find and share.",
-      "output": "Projects index page",
-      "tasks": [
-        {
-          "id": "case-index-01",
-          "text": "Create projects/index.html with a clear project overview"
-        },
-        {
-          "id": "case-index-02",
-          "text": "Use consistent routes and relative links"
-        },
-        {
-          "id": "case-index-03",
-          "text": "Connect homepage previews to project detail pages"
-        },
-        {
-          "id": "case-index-04",
-          "text": "Test back navigation and direct-page loading"
-        }
-      ],
-      "brief": "Create a clear, editorial projects index and robust navigation between the homepage and case studies in a static multi-page site. Validate direct links and relative paths when opened locally and hosted.",
-      "dependencies": [
-        "section-work",
-        "layout-header"
-      ]
-    },
-    {
-      "id": "case-template",
-      "phase": "cases",
-      "title": "Case-study page template",
-      "summary": "A reusable structure for different kinds of work.",
-      "output": "Case-study scaffold",
-      "tasks": [
-        {
-          "id": "case-template-01",
-          "text": "Provide introduction, overview, challenge and objectives"
-        },
-        {
-          "id": "case-template-02",
-          "text": "Add approach, design/technical decisions and final solution"
-        },
-        {
-          "id": "case-template-03",
-          "text": "Include project imagery, implementation details and learnings"
-        },
-        {
-          "id": "case-template-04",
-          "text": "Provide next-project navigation and accessible media"
-        },
-        {
-          "id": "case-template-05",
-          "text": "Keep missing metrics explicitly absent rather than fabricated"
-        }
-      ],
-      "brief": "Build a flexible case-study structure for Portfolio V4. Include project context, problem, role, process, technical reasoning, meaningful media and outcomes or learnings. Never generate fake performance figures or testimonials.",
-      "dependencies": [
-        "case-index",
-        "design-components"
-      ]
-    },
-    {
-      "id": "case-content",
-      "phase": "cases",
-      "title": "Populate the four project stories",
-      "summary": "Make the work concrete and credible.",
-      "output": "Four complete project pages",
-      "tasks": [
-        {
-          "id": "case-content-01",
-          "text": "Verify all four projects against existing portfolio content"
-        },
-        {
-          "id": "case-content-02",
-          "text": "Write concise role, challenge and approach sections for each"
-        },
-        {
-          "id": "case-content-03",
-          "text": "Integrate real screenshots, diagrams or functioning demos"
-        },
-        {
-          "id": "case-content-04",
-          "text": "Validate links and mobile media presentation"
-        },
-        {
-          "id": "case-content-05",
-          "text": "Flag unavailable evidence rather than inventing details"
-        }
-      ],
-      "brief": "Populate four independent case-study pages using only verified project information and provided assets. Give each project its own narrative and art direction while retaining shared navigation and design tokens. Do not assume example project names are facts.",
-      "dependencies": [
-        "case-template",
-        "arch-content"
-      ]
-    },
-    {
-      "id": "case-crosslinks",
-      "phase": "cases",
-      "title": "Connect the portfolio narrative",
-      "summary": "Make discovery flow between projects.",
-      "output": "Connected browsing experience",
-      "tasks": [
-        {
-          "id": "case-crosslinks-01",
-          "text": "Add contextual previous/next or related-project links"
-        },
-        {
-          "id": "case-crosslinks-02",
-          "text": "Keep project roles and metadata consistent"
-        },
-        {
-          "id": "case-crosslinks-03",
-          "text": "Audit all project references and link destinations"
-        },
-        {
-          "id": "case-crosslinks-04",
-          "text": "Check reading order and image accessibility"
-        }
-      ],
-      "brief": "Implement project-to-project navigation and a consistent content system without making every case study feel identical. Ensure all internal links work and all accessible names make sense out of context.",
-      "dependencies": [
-        "case-content"
-      ]
-    },
-    {
-      "id": "qa-responsive",
-      "phase": "qa",
-      "title": "Responsive and touch QA",
-      "summary": "Composition, not just shrink-to-fit.",
-      "output": "Responsive test results",
-      "tasks": [
-        {
-          "id": "qa-responsive-01",
-          "text": "Inspect phone, tablet, laptop and wide-desktop layouts"
-        },
-        {
-          "id": "qa-responsive-02",
-          "text": "Test in-between viewport widths and overflow behaviour"
-        },
-        {
-          "id": "qa-responsive-03",
-          "text": "Validate menu, links and touch target usability"
-        },
-        {
-          "id": "qa-responsive-04",
-          "text": "Review layout shifts, media cropping and text wrapping"
-        },
-        {
-          "id": "qa-responsive-05",
-          "text": "Fix defects and document tested viewport sizes"
-        }
-      ],
-      "brief": "Run real responsive browser checks on the completed Portfolio V4. Inspect common and intermediate widths, compare visual rhythm, check touch interactions and resolve overflow. Report only sizes actually tested.",
-      "dependencies": [
-        "case-crosslinks",
-        "section-contact"
-      ]
-    },
-    {
-      "id": "qa-a11y",
-      "phase": "qa",
-      "title": "Accessibility and motion QA",
-      "summary": "Make the experience work for more people.",
-      "output": "Accessibility review",
-      "tasks": [
-        {
-          "id": "qa-a11y-01",
-          "text": "Check landmark structure, heading order and accessible names"
-        },
-        {
-          "id": "qa-a11y-02",
-          "text": "Verify keyboard-only navigation and visible focus"
-        },
-        {
-          "id": "qa-a11y-03",
-          "text": "Check contrast and alternative text for informative media"
-        },
-        {
-          "id": "qa-a11y-04",
-          "text": "Test reduced-motion behaviour and 3D fallback"
-        },
-        {
-          "id": "qa-a11y-05",
-          "text": "Fix issues found and record remaining limitations"
-        }
-      ],
-      "brief": "Audit Portfolio V4 against WCAG 2.2 AA goals where applicable. Test keyboard flows, semantics, focus, alt text, contrast and prefers-reduced-motion. Use actual checks and report limitations accurately.",
-      "dependencies": [
-        "qa-responsive"
-      ]
-    },
-    {
-      "id": "qa-performance",
-      "phase": "qa",
-      "title": "Performance and search basics",
-      "summary": "Make the site light, fast and discoverable.",
-      "output": "Optimised assets + metadata",
-      "tasks": [
-        {
-          "id": "qa-performance-01",
-          "text": "Optimise large images and use correctly sized formats"
-        },
-        {
-          "id": "qa-performance-02",
-          "text": "Check lazy loading, font loading and script loading"
-        },
-        {
-          "id": "qa-performance-03",
-          "text": "Set meaningful titles, descriptions and social previews"
-        },
-        {
-          "id": "qa-performance-04",
-          "text": "Create relevant robots.txt and sitemap.xml when deploying"
-        },
-        {
-          "id": "qa-performance-05",
-          "text": "Review runtime requests, layout shifts and performance"
-        }
-      ],
-      "brief": "Optimise static Portfolio V4 for performance, Core Web Vitals and technical SEO. Prioritise actual content, efficient images/fonts, appropriate resource loading and accurate per-page metadata. Validate rather than invent Lighthouse scores.",
-      "dependencies": [
-        "qa-a11y"
-      ]
-    },
-    {
-      "id": "qa-regression",
-      "phase": "qa",
-      "title": "Functional and browser regression",
-      "summary": "No broken interactions hiding behind polish.",
-      "output": "Working, tested site",
-      "tasks": [
-        {
-          "id": "qa-regression-01",
-          "text": "Test every navigation route and outbound link"
-        },
-        {
-          "id": "qa-regression-02",
-          "text": "Check console errors and failed asset requests"
-        },
-        {
-          "id": "qa-regression-03",
-          "text": "Verify the optional 3D tour and exit/fallback paths"
-        },
-        {
-          "id": "qa-regression-04",
-          "text": "Inspect at least two browser engines when available"
-        },
-        {
-          "id": "qa-regression-05",
-          "text": "Document which tests ran and any untested areas"
-        }
-      ],
-      "brief": "Perform a full functional regression audit of Portfolio V4. Test site navigation, project pages, interaction states, browser console, network assets and the optional 3D tour. Do not say a test passed unless it was executed.",
-      "dependencies": [
-        "qa-performance"
-      ]
-    },
-    {
-      "id": "qa-release",
-      "phase": "qa",
-      "title": "Deployment and handoff",
-      "summary": "Ship cleanly, with a known rollback.",
-      "output": "Release-ready V4 archive",
-      "tasks": [
-        {
-          "id": "qa-release-01",
-          "text": "Review the final build folder and remove unused files"
-        },
-        {
-          "id": "qa-release-02",
-          "text": "Confirm deployment configuration and correct canonical URLs"
-        },
-        {
-          "id": "qa-release-03",
-          "text": "Create a README with local preview and hosting steps"
-        },
-        {
-          "id": "qa-release-04",
-          "text": "Prepare a complete ZIP and preserve V2/V3 backups"
-        },
-        {
-          "id": "qa-release-05",
-          "text": "Deploy only after explicit approval and record release details"
-        }
-      ],
-      "brief": "Prepare Portfolio V4 for static hosting. Perform final link and content checks, document setup, package all required assets and source files, and provide a rollback plan. Do not deploy, push or replace older versions without explicit authorisation.",
-      "dependencies": [
-        "qa-regression"
-      ]
-    }
-  ]
+    "schemaVersion":  1,
+    "project":  {
+                    "name":  "Fieldnotes Starter Project",
+                    "role":  "Open-source Web UI/UX \u0026 2D interactive application roadmap",
+                    "audience":  "Engineers, UI designers, and indie 2D game developers coordinating local coding agents",
+                    "stack":  "Semantic HTML5, CSS custom properties, vanilla JavaScript / HTML5 Canvas (or Godot 4 export)",
+                    "creativeDirection":  "Structured operational clarity, responsive interfaces, and frame-accurate interactive feel",
+                    "guardrails":  "Preserve working features. Require automated verification before marking Done, and gate merges or releases on human review and playtesting. Never fabricate test passes, metrics, or commit hashes."
+                },
+    "phases":  [
+                   {
+                       "id":  "architecture",
+                       "short":  "FOUNDATION",
+                       "name":  "Architecture \u0026 Setup",
+                       "sub":  "Lock boundaries before writing feature code.",
+                       "description":  "Audit the repository baseline, organize modules and assets, confirm runtime constraints, and map verified specifications."
+                   },
+                   {
+                       "id":  "design",
+                       "short":  "SYSTEM",
+                       "name":  "Design \u0026 Token System",
+                       "sub":  "Give every token and state a clear job.",
+                       "description":  "Establish semantic color roles, fixed UI typography, layout rhythm, and accessible interaction states."
+                   },
+                   {
+                       "id":  "layout",
+                       "short":  "SHELL",
+                       "name":  "App Shell \u0026 Navigation",
+                       "sub":  "Build the structural frame once, cleanly.",
+                       "description":  "Implement semantic document landmarks, keyboard-accessible responsive navigation, fluid containers, and global utilities."
+                   },
+                   {
+                       "id":  "sections",
+                       "short":  "MODULES",
+                       "name":  "Core Views \u0026 Interactive Loop",
+                       "sub":  "Build primary interfaces and interactive/2D game systems.",
+                       "description":  "Deliver the primary entry view, core feature surfaces, interactive or 2D canvas/gameplay loop, and supporting views."
+                   },
+                   {
+                       "id":  "cases",
+                       "short":  "DEMOS",
+                       "name":  "Playable Sandboxes \u0026 Docs",
+                       "sub":  "Prove behavior through interactive examples.",
+                       "description":  "Structure playable sandboxes, technical walkthroughs, verified build artifacts, and cross-module navigation."
+                   },
+                   {
+                       "id":  "qa",
+                       "short":  "VERIFY",
+                       "name":  "QA, Playtest \u0026 Release",
+                       "sub":  "Verify accessibility, frame budget, and human sign-off.",
+                       "description":  "Run cross-viewport checks, WCAG 2.2 AA and reduced-motion audits, asset optimization, regression suites, and release handoff."
+                   }
+               ],
+    "steps":  [
+                  {
+                      "id":  "arch-audit",
+                      "phase":  "architecture",
+                      "title":  "Audit and protect the baseline",
+                      "summary":  "Inspect existing files, tests, and runtime boundaries before changing code.",
+                      "output":  "Baseline audit + rollback plan",
+                      "tasks":  [
+                                    {
+                                        "id":  "arch-audit-01",
+                                        "text":  "Inventory existing pages, modules, styles, sprites/media, and interactive flows"
+                                    },
+                                    {
+                                        "id":  "arch-audit-02",
+                                        "text":  "Record working navigation, canvas/interactive loops, routes, and known limitations"
+                                    },
+                                    {
+                                        "id":  "arch-audit-03",
+                                        "text":  "Confirm clean Git working tree and branch isolation rules"
+                                    },
+                                    {
+                                        "id":  "arch-audit-04",
+                                        "text":  "Document the starting baseline and rollback procedure"
+                                    }
+                                ],
+                      "brief":  "Inspect the repository structure, existing scripts, styles, assets, and working interactions. Document current behavior, fragile dependencies, and a clean rollback path before starting feature tasks.",
+                      "dependencies":  [
+
+                                       ]
+                  },
+                  {
+                      "id":  "arch-files",
+                      "phase":  "architecture",
+                      "title":  "Set up folders and asset inventory",
+                      "summary":  "Organize source modules, tests, and static/game assets predictably.",
+                      "output":  "Clean directory layout",
+                      "tasks":  [
+                                    {
+                                        "id":  "arch-files-01",
+                                        "text":  "Organize entry HTML, module directories, and structured assets/ folders"
+                                    },
+                                    {
+                                        "id":  "arch-files-02",
+                                        "text":  "Separate style tokens, state logic, and interactive/canvas controllers cleanly"
+                                    },
+                                    {
+                                        "id":  "arch-files-03",
+                                        "text":  "Inventory all icons, sprite sheets, audio, and font files with licenses"
+                                    },
+                                    {
+                                        "id":  "arch-files-04",
+                                        "text":  "Verify relative asset paths for local server and deployed environments"
+                                    }
+                                ],
+                      "brief":  "Establish a clear directory layout for application views, interactive modules, sprites/audio or UI assets, and automated tests. Verify relative paths work identically in local preview and static hosting.",
+                      "dependencies":  [
+                                           "arch-audit"
+                                       ]
+                  },
+                  {
+                      "id":  "arch-stack",
+                      "phase":  "architecture",
+                      "title":  "Confirm runtime and dependency rules",
+                      "summary":  "Keep the stack lean, deterministic, and easy to verify.",
+                      "output":  "Recorded stack decisions",
+                      "tasks":  [
+                                    {
+                                        "id":  "arch-stack-01",
+                                        "text":  "Confirm semantic HTML, modern CSS, and modular ES6+ / engine baseline"
+                                    },
+                                    {
+                                        "id":  "arch-stack-02",
+                                        "text":  "Evaluate canvas, animation, or physics needs before adding third-party packages"
+                                    },
+                                    {
+                                        "id":  "arch-stack-03",
+                                        "text":  "Document state storage boundaries and local security constraints"
+                                    },
+                                    {
+                                        "id":  "arch-stack-04",
+                                        "text":  "Verify single-command local dev preview and automated test execution"
+                                    }
+                                ],
+                      "brief":  "Document technical runtime choices and dependency boundaries in ARCHITECTURE.md. Prefer native browser and engine primitives over unnecessary framework bloat, and confirm the local test runner command.",
+                      "dependencies":  [
+                                           "arch-audit"
+                                       ]
+                  },
+                  {
+                      "id":  "arch-content",
+                      "phase":  "architecture",
+                      "title":  "Map routes, states, and verified specs",
+                      "summary":  "Ground every screen and mechanic in real specifications.",
+                      "output":  "Route \u0026 state specification",
+                      "tasks":  [
+                                    {
+                                        "id":  "arch-content-01",
+                                        "text":  "Confirm primary views, navigation routes, and modal/drawer boundaries"
+                                    },
+                                    {
+                                        "id":  "arch-content-02",
+                                        "text":  "Specify core feature modules or playable 2D level/sandbox states"
+                                    },
+                                    {
+                                        "id":  "arch-content-03",
+                                        "text":  "Verify external links, documentation targets, and configuration defaults"
+                                    },
+                                    {
+                                        "id":  "arch-content-04",
+                                        "text":  "Flag missing art/UI assets or open product decisions explicitly"
+                                    }
+                                ],
+                      "brief":  "Map every application route, UI state (empty, loading, conflict, error), and interactive mechanic. Flag missing assets or undecided design parameters explicitly instead of inventing placeholder claims.",
+                      "dependencies":  [
+                                           "arch-audit"
+                                       ]
+                  },
+                  {
+                      "id":  "design-color",
+                      "phase":  "design",
+                      "title":  "Define semantic colour tokens",
+                      "summary":  "Assign explicit surface, ink, state, and accent roles.",
+                      "output":  "Semantic CSS colour tokens",
+                      "tasks":  [
+                                    {
+                                        "id":  "design-color-01",
+                                        "text":  "Define surface, rail, ink, and border tokens with clear hierarchy"
+                                    },
+                                    {
+                                        "id":  "design-color-02",
+                                        "text":  "Map semantic --color-* variables for primary actions and status badges"
+                                    },
+                                    {
+                                        "id":  "design-color-03",
+                                        "text":  "Specify hover, :focus-visible, active, selected, and disabled states"
+                                    },
+                                    {
+                                        "id":  "design-color-04",
+                                        "text":  "Verify \u003e= 4.5:1 text contrast and \u003e= 3:1 UI control contrast"
+                                    }
+                                ],
+                      "brief":  "Create a semantic CSS custom-property palette covering canvas, elevated sheets, ink hierarchy, borders, primary action accent, and status indicators (pass, warning, conflict). Verify WCAG 2.2 AA contrast across all pairs.",
+                      "dependencies":  [
+                                           "arch-stack"
+                                       ]
+                  },
+                  {
+                      "id":  "design-type",
+                      "phase":  "design",
+                      "title":  "Establish UI typography and numeric alignment",
+                      "summary":  "Clear hierarchy and tabular numerals for fast scanning.",
+                      "output":  "Type scale + tabular rules",
+                      "tasks":  [
+                                    {
+                                        "id":  "design-type-01",
+                                        "text":  "Confirm licensed UI sans and monospace font stacks with clean fallbacks"
+                                    },
+                                    {
+                                        "id":  "design-type-02",
+                                        "text":  "Set a fixed rem type scale for headings, controls, labels, and prose"
+                                    },
+                                    {
+                                        "id":  "design-type-03",
+                                        "text":  "Enable tabular-nums on counters, frame timings, hashes, and ratios"
+                                    },
+                                    {
+                                        "id":  "design-type-04",
+                                        "text":  "Verify line wrapping, overflow truncation, and readability at 360px width"
+                                    }
+                                ],
+                      "brief":  "Implement a disciplined type scale suited to operational interfaces and technical readouts. Use tabular numerals for counters, timers, frame budgets, and revision hashes, and cap prose line length to 65-75ch.",
+                      "dependencies":  [
+                                           "arch-stack"
+                                       ]
+                  },
+                  {
+                      "id":  "design-grid",
+                      "phase":  "design",
+                      "title":  "Set grid and spacing rules",
+                      "summary":  "Controlled rhythm; no repetitive template feel.",
+                      "output":  "Responsive layout tokens",
+                      "tasks":  [
+                                    {
+                                        "id":  "design-grid-01",
+                                        "text":  "Define spacing tokens and consistent content widths"
+                                    },
+                                    {
+                                        "id":  "design-grid-02",
+                                        "text":  "Establish desktop, tablet and phone layout behaviour"
+                                    },
+                                    {
+                                        "id":  "design-grid-03",
+                                        "text":  "Choose intentional section paddings and image aspect ratios"
+                                    },
+                                    {
+                                        "id":  "design-grid-04",
+                                        "text":  "Audit asymmetry, alignment and empty space at multiple widths"
+                                    }
+                                ],
+                      "brief":  "Build responsive grid and spacing primitives that permit art-directed compositions without arbitrary magic numbers. Define max-width containers, gutters, spacing scale, breakpoints and media ratios. Test at common and in-between viewport widths.",
+                      "dependencies":  [
+                                           "design-color",
+                                           "design-type"
+                                       ]
+                  },
+                  {
+                      "id":  "design-components",
+                      "phase":  "design",
+                      "title":  "Specify components and motion rules",
+                      "summary":  "Reusable behaviour, distinctive compositions.",
+                      "output":  "Component conventions",
+                      "tasks":  [
+                                    {
+                                        "id":  "design-components-01",
+                                        "text":  "Define links, buttons, labels, image treatments and focus states"
+                                    },
+                                    {
+                                        "id":  "design-components-02",
+                                        "text":  "Document component naming and CSS organisation"
+                                    },
+                                    {
+                                        "id":  "design-components-03",
+                                        "text":  "Set easing, duration and reduced-motion conventions"
+                                    },
+                                    {
+                                        "id":  "design-components-04",
+                                        "text":  "Define hover, keyboard, touch and disabled interaction behaviour"
+                                    }
+                                ],
+                      "brief":  "Create a concise component convention sheet for buttons, links, cards where genuinely useful, project previews and interactive controls. Specify restrained motion with prefers-reduced-motion support. Avoid needless card grids, glass effects and nonfunctional decoration.",
+                      "dependencies":  [
+                                           "design-color",
+                                           "design-type",
+                                           "design-grid"
+                                       ]
+                  },
+                  {
+                      "id":  "layout-document",
+                      "phase":  "layout",
+                      "title":  "Build the document foundation",
+                      "summary":  "Semantic HTML, metadata and a stable first paint.",
+                      "output":  "Functional base document",
+                      "tasks":  [
+                                    {
+                                        "id":  "layout-document-01",
+                                        "text":  "Create semantic landmarks: header, main and footer"
+                                    },
+                                    {
+                                        "id":  "layout-document-02",
+                                        "text":  "Add viewport, page title, description and basic social metadata"
+                                    },
+                                    {
+                                        "id":  "layout-document-03",
+                                        "text":  "Load fonts and CSS efficiently with safe fallbacks"
+                                    },
+                                    {
+                                        "id":  "layout-document-04",
+                                        "text":  "Add skip link and establish keyboard-visible focus styles"
+                                    }
+                                ],
+                      "brief":  "Build or refactor the HTML foundation of the application with correct document semantics, metadata, accessible landmarks and efficient resource loading. Keep it functional with JavaScript disabled where feasible.",
+                      "dependencies":  [
+                                           "arch-files",
+                                           "design-color",
+                                           "design-type"
+                                       ]
+                  },
+                  {
+                      "id":  "layout-header",
+                      "phase":  "layout",
+                      "title":  "Header / responsive navigation",
+                      "summary":  "Fast orientation without visual noise.",
+                      "output":  "Working global navigation",
+                      "tasks":  [
+                                    {
+                                        "id":  "layout-header-01",
+                                        "text":  "Add personal mark or wordmark linked to the homepage"
+                                    },
+                                    {
+                                        "id":  "layout-header-02",
+                                        "text":  "Provide Work, About and Contact anchors/routes"
+                                    },
+                                    {
+                                        "id":  "layout-header-03",
+                                        "text":  "Implement an accessible mobile menu with aria-expanded and Escape handling"
+                                    },
+                                    {
+                                        "id":  "layout-header-04",
+                                        "text":  "Support visible focus, active states and reliable touch targets"
+                                    },
+                                    {
+                                        "id":  "layout-header-05",
+                                        "text":  "Use sticky or fixed behaviour only if it improves navigation"
+                                    }
+                                ],
+                      "brief":  "Implement the complete site header and navigation. Prioritise good information architecture, elegant spacing, focus indicators, accessible mobile menu toggling and proper aria-expanded/aria-controls. Avoid scroll-lock bugs and inaccessible animated menus.",
+                      "dependencies":  [
+                                           "layout-document",
+                                           "design-components"
+                                       ]
+                  },
+                  {
+                      "id":  "layout-shell",
+                      "phase":  "layout",
+                      "title":  "Global containers and section rhythm",
+                      "summary":  "A dependable frame for bolder individual sections.",
+                      "output":  "Page shell + section layout",
+                      "tasks":  [
+                                    {
+                                        "id":  "layout-shell-01",
+                                        "text":  "Create site-wide container, gutter and section utilities"
+                                    },
+                                    {
+                                        "id":  "layout-shell-02",
+                                        "text":  "Set scroll targets and anchor offset behaviour"
+                                    },
+                                    {
+                                        "id":  "layout-shell-03",
+                                        "text":  "Prevent accidental horizontal overflow and layout shifts"
+                                    },
+                                    {
+                                        "id":  "layout-shell-04",
+                                        "text":  "Test mixed text/image compositions and reusable section spacing"
+                                    }
+                                ],
+                      "brief":  "Create a responsive page shell and layout primitives for the homepage and case-study pages, favouring fluid CSS grid, predictable gutters and semantic sections. Avoid forcing every section into the same visual template.",
+                      "dependencies":  [
+                                           "layout-document",
+                                           "design-grid"
+                                       ]
+                  },
+                  {
+                      "id":  "layout-footer",
+                      "phase":  "layout",
+                      "title":  "Footer and global utilities",
+                      "summary":  "A clean ending that works everywhere.",
+                      "output":  "Footer + common utilities",
+                      "tasks":  [
+                                    {
+                                        "id":  "layout-footer-01",
+                                        "text":  "Add relevant socials, contact link and identity details"
+                                    },
+                                    {
+                                        "id":  "layout-footer-02",
+                                        "text":  "Implement a usable back-to-top option only if warranted"
+                                    },
+                                    {
+                                        "id":  "layout-footer-03",
+                                        "text":  "Ensure links are valid and external links are labelled appropriately"
+                                    },
+                                    {
+                                        "id":  "layout-footer-04",
+                                        "text":  "Review footer stacking and spacing on narrow screens"
+                                    }
+                                ],
+                      "brief":  "Implement a concise, well-composed footer shared by the homepage and project pages. Ensure live links, good contrast, appropriate external-link behaviour and elegant responsive spacing. Avoid filler navigation.",
+                      "dependencies":  [
+                                           "layout-header",
+                                           "layout-shell"
+                                       ]
+                  },
+                  {
+                      "id":  "section-hero",
+                      "phase":  "sections",
+                      "title":  "Primary entry view and immediate action",
+                      "summary":  "Put the core mechanism or playable state in the first viewport.",
+                      "output":  "First-viewport workbench",
+                      "tasks":  [
+                                    {
+                                        "id":  "section-hero-01",
+                                        "text":  "Surface primary status, active work, or entry controls above the fold"
+                                    },
+                                    {
+                                        "id":  "section-hero-02",
+                                        "text":  "Compose clear visual hierarchy without generic marketing hero clichés"
+                                    },
+                                    {
+                                        "id":  "section-hero-03",
+                                        "text":  "Provide a single unmistakable primary action for the user\u0027s main job"
+                                    },
+                                    {
+                                        "id":  "section-hero-04",
+                                        "text":  "Verify first-viewport balance across 1440px desktop and 375px mobile"
+                                    },
+                                    {
+                                        "id":  "section-hero-05",
+                                        "text":  "Keep motion responsive and subordinate to immediate input readiness"
+                                    }
+                                ],
+                      "brief":  "Build the primary landing or workbench view so users reach the core tool, active queue, or playable canvas immediately on first paint without decorative preloaders or filler banners.",
+                      "dependencies":  [
+                                           "layout-header",
+                                           "layout-shell",
+                                           "design-type"
+                                       ]
+                  },
+                  {
+                      "id":  "section-work",
+                      "phase":  "sections",
+                      "title":  "Feature modules and interactive cards",
+                      "summary":  "Present interactive tools or game stages with real state previews.",
+                      "output":  "Interactive module index",
+                      "tasks":  [
+                                    {
+                                        "id":  "section-work-01",
+                                        "text":  "Choose and order strongest verified projects"
+                                    },
+                                    {
+                                        "id":  "section-work-02",
+                                        "text":  "Create strong preview compositions using real assets"
+                                    },
+                                    {
+                                        "id":  "section-work-03",
+                                        "text":  "Show project title, role, category and year where verified"
+                                    },
+                                    {
+                                        "id":  "section-work-04",
+                                        "text":  "Link previews to functional case-study routes"
+                                    },
+                                    {
+                                        "id":  "section-work-05",
+                                        "text":  "Verify image quality, loading and keyboard interaction"
+                                    }
+                                ],
+                      "brief":  "Implement the core module or stage showcase with live state previews, verified metadata, and direct keyboard-accessible routes into each interactive view or sandbox.",
+                      "dependencies":  [
+                                           "arch-content",
+                                           "layout-shell",
+                                           "design-components"
+                                       ]
+                  },
+                  {
+                      "id":  "section-about",
+                      "phase":  "sections",
+                      "title":  "System overview and architecture notes",
+                      "summary":  "Explain design trade-offs and technical mechanics concisely.",
+                      "output":  "Architecture \u0026 controls guide",
+                      "tasks":  [
+                                    {
+                                        "id":  "section-about-01",
+                                        "text":  "Write an authentic introduction from existing source material"
+                                    },
+                                    {
+                                        "id":  "section-about-02",
+                                        "text":  "Express a specific design/development philosophy"
+                                    },
+                                    {
+                                        "id":  "section-about-03",
+                                        "text":  "Use an original, restrained editorial composition"
+                                    },
+                                    {
+                                        "id":  "section-about-04",
+                                        "text":  "Check readable line lengths and accessibility"
+                                    }
+                                ],
+                      "brief":  "Provide a concise, scannable overview of how the system or game mechanics operate, including controls, design constraints, and real architectural trade-offs.",
+                      "dependencies":  [
+                                           "arch-content",
+                                           "layout-shell"
+                                       ]
+                  },
+                  {
+                      "id":  "section-expertise",
+                      "phase":  "sections",
+                      "title":  "Capabilities and technical specifications",
+                      "summary":  "Document supported workflows, inputs, and engine specs.",
+                      "output":  "Technical spec matrix",
+                      "tasks":  [
+                                    {
+                                        "id":  "section-expertise-01",
+                                        "text":  "List verified design, front-end and creative-tech capabilities"
+                                    },
+                                    {
+                                        "id":  "section-expertise-02",
+                                        "text":  "Group abilities into useful disciplines rather than skill percentages"
+                                    },
+                                    {
+                                        "id":  "section-expertise-03",
+                                        "text":  "Connect expertise to relevant project examples"
+                                    },
+                                    {
+                                        "id":  "section-expertise-04",
+                                        "text":  "Maintain a compact, readable mobile layout"
+                                    }
+                                ],
+                      "brief":  "Organize supported capabilities, input methods (keyboard, pointer, gamepad/touch), and runtime constraints into clear structured groups without decorative skill bars.",
+                      "dependencies":  [
+                                           "arch-content",
+                                           "layout-shell"
+                                       ]
+                  },
+                  {
+                      "id":  "section-tour",
+                      "phase":  "sections",
+                      "title":  "Interactive 2D canvas / spatial sandbox",
+                      "summary":  "Frame-accurate interactive loop with accessible fallbacks.",
+                      "output":  "2D canvas / game loop module",
+                      "tasks":  [
+                                    {
+                                        "id":  "section-tour-01",
+                                        "text":  "Implement deterministic update loop (state machine, coyote/buffer timing, or spatial step)"
+                                    },
+                                    {
+                                        "id":  "section-tour-02",
+                                        "text":  "Provide immediate enter, pause, reset, and exit controls"
+                                    },
+                                    {
+                                        "id":  "section-tour-03",
+                                        "text":  "Support keyboard navigation, touch controls, and reduced-motion mode"
+                                    },
+                                    {
+                                        "id":  "section-tour-04",
+                                        "text":  "Halt requestAnimationFrame loops cleanly when paused or offscreen"
+                                    },
+                                    {
+                                        "id":  "section-tour-05",
+                                        "text":  "Ensure core content and documentation work without activating the canvas"
+                                    }
+                                ],
+                      "brief":  "Implement or refine the optional interactive 2D canvas, pixel-art movement study (coyote time, input buffering, state machine), or spatial tour. Guarantee clean pause/exit controls, bounded CPU/GPU usage, keyboard support, and prefers-reduced-motion compliance.",
+                      "dependencies":  [
+                                           "arch-audit",
+                                           "layout-shell"
+                                       ]
+                  },
+                  {
+                      "id":  "section-contact",
+                      "phase":  "sections",
+                      "title":  "Feedback, contributor links, and closing actions",
+                      "summary":  "Clear paths for bug reports, discussions, and follow-up.",
+                      "output":  "Closing actions \u0026 links",
+                      "tasks":  [
+                                    {
+                                        "id":  "section-contact-01",
+                                        "text":  "Create a specific closing call to action"
+                                    },
+                                    {
+                                        "id":  "section-contact-02",
+                                        "text":  "Add a working mailto link and verified social destinations"
+                                    },
+                                    {
+                                        "id":  "section-contact-03",
+                                        "text":  "Ensure accessible hover/focus and generous touch targets"
+                                    },
+                                    {
+                                        "id":  "section-contact-04",
+                                        "text":  "Give the final section a memorable but restrained composition"
+                                    }
+                                ],
+                      "brief":  "Build a clean closing section with verified repository/issue links, copyable contact or CLI helpers, generous touch targets, and clear focus states.",
+                      "dependencies":  [
+                                           "layout-footer",
+                                           "arch-content"
+                                       ]
+                  },
+                  {
+                      "id":  "case-index",
+                      "phase":  "cases",
+                      "title":  "Sandbox \u0026 walkthrough directory",
+                      "summary":  "Make every interactive demo and spec easy to launch.",
+                      "output":  "Demos \u0026 docs index",
+                      "tasks":  [
+                                    {
+                                        "id":  "case-index-01",
+                                        "text":  "Create projects/index.html with a clear project overview"
+                                    },
+                                    {
+                                        "id":  "case-index-02",
+                                        "text":  "Use consistent routes and relative links"
+                                    },
+                                    {
+                                        "id":  "case-index-03",
+                                        "text":  "Connect homepage previews to project detail pages"
+                                    },
+                                    {
+                                        "id":  "case-index-04",
+                                        "text":  "Test back navigation and direct-page loading"
+                                    }
+                                ],
+                      "brief":  "Create a structured index linking every interactive sandbox, level study, or technical walkthrough with consistent relative URLs and clean back-navigation.",
+                      "dependencies":  [
+                                           "section-work",
+                                           "layout-header"
+                                       ]
+                  },
+                  {
+                      "id":  "case-template",
+                      "phase":  "cases",
+                      "title":  "Technical walkthrough \u0026 demo template",
+                      "summary":  "A repeatable layout pairing live sandboxes with engineering notes.",
+                      "output":  "Reusable walkthrough scaffold",
+                      "tasks":  [
+                                    {
+                                        "id":  "case-template-01",
+                                        "text":  "Provide introduction, overview, challenge and objectives"
+                                    },
+                                    {
+                                        "id":  "case-template-02",
+                                        "text":  "Add approach, design/technical decisions and final solution"
+                                    },
+                                    {
+                                        "id":  "case-template-03",
+                                        "text":  "Include project imagery, implementation details and learnings"
+                                    },
+                                    {
+                                        "id":  "case-template-04",
+                                        "text":  "Provide next-project navigation and accessible media"
+                                    },
+                                    {
+                                        "id":  "case-template-05",
+                                        "text":  "Keep missing metrics explicitly absent rather than fabricated"
+                                    }
+                                ],
+                      "brief":  "Build a reusable page structure combining problem context, state-machine or UI architecture decisions, an embedded live demo or sprite/diagram comparison, and honest limitations.",
+                      "dependencies":  [
+                                           "case-index",
+                                           "design-components"
+                                       ]
+                  },
+                  {
+                      "id":  "case-content",
+                      "phase":  "cases",
+                      "title":  "Populate interactive sandboxes and walkthroughs",
+                      "summary":  "Ship real, playable demonstrations backed by verified notes.",
+                      "output":  "Verified sandboxes + docs",
+                      "tasks":  [
+                                    {
+                                        "id":  "case-content-01",
+                                        "text":  "Verify all four projects against existing application content"
+                                    },
+                                    {
+                                        "id":  "case-content-02",
+                                        "text":  "Write concise role, challenge and approach sections for each"
+                                    },
+                                    {
+                                        "id":  "case-content-03",
+                                        "text":  "Integrate real screenshots, diagrams or functioning demos"
+                                    },
+                                    {
+                                        "id":  "case-content-04",
+                                        "text":  "Validate links and mobile media presentation"
+                                    },
+                                    {
+                                        "id":  "case-content-05",
+                                        "text":  "Flag unavailable evidence rather than inventing details"
+                                    }
+                                ],
+                      "brief":  "Populate each standalone walkthrough or 2D mechanic study with working interactive controls, authentic diagrams or captures, and verified technical explanations.",
+                      "dependencies":  [
+                                           "case-template",
+                                           "arch-content"
+                                       ]
+                  },
+                  {
+                      "id":  "case-crosslinks",
+                      "phase":  "cases",
+                      "title":  "Cross-module navigation and state continuity",
+                      "summary":  "Move smoothly between demos without losing context.",
+                      "output":  "Connected module navigation",
+                      "tasks":  [
+                                    {
+                                        "id":  "case-crosslinks-01",
+                                        "text":  "Add contextual previous/next or related-project links"
+                                    },
+                                    {
+                                        "id":  "case-crosslinks-02",
+                                        "text":  "Keep project roles and metadata consistent"
+                                    },
+                                    {
+                                        "id":  "case-crosslinks-03",
+                                        "text":  "Audit all project references and link destinations"
+                                    },
+                                    {
+                                        "id":  "case-crosslinks-04",
+                                        "text":  "Check reading order and image accessibility"
+                                    }
+                                ],
+                      "brief":  "Connect walkthroughs and sandboxes with previous/next navigation, consistent metadata, valid relative paths, and accessible link labels.",
+                      "dependencies":  [
+                                           "case-content"
+                                       ]
+                  },
+                  {
+                      "id":  "qa-responsive",
+                      "phase":  "qa",
+                      "title":  "Responsive layout and touch/input QA",
+                      "summary":  "Verify layout integrity from 360px phones to 1440px+ desktops.",
+                      "output":  "Cross-viewport QA report",
+                      "tasks":  [
+                                    {
+                                        "id":  "qa-responsive-01",
+                                        "text":  "Inspect phone, tablet, laptop and wide-desktop layouts"
+                                    },
+                                    {
+                                        "id":  "qa-responsive-02",
+                                        "text":  "Test in-between viewport widths and overflow behaviour"
+                                    },
+                                    {
+                                        "id":  "qa-responsive-03",
+                                        "text":  "Validate menu, links and touch target usability"
+                                    },
+                                    {
+                                        "id":  "qa-responsive-04",
+                                        "text":  "Review layout shifts, media cropping and text wrapping"
+                                    },
+                                    {
+                                        "id":  "qa-responsive-05",
+                                        "text":  "Fix defects and document tested viewport sizes"
+                                    }
+                                ],
+                      "brief":  "Test every screen and interactive sandbox across mobile (360-375px), tablet (768px), and desktop (1280-1440px+) viewports. Fix overflow, cramped touch targets (\u003c44x44px), and canvas scaling defects.",
+                      "dependencies":  [
+                                           "case-crosslinks",
+                                           "section-contact"
+                                       ]
+                  },
+                  {
+                      "id":  "qa-a11y",
+                      "phase":  "qa",
+                      "title":  "Accessibility, keyboard, and reduced-motion QA",
+                      "summary":  "Meet WCAG 2.2 AA across controls, dialogs, and motion.",
+                      "output":  "Accessibility audit evidence",
+                      "tasks":  [
+                                    {
+                                        "id":  "qa-a11y-01",
+                                        "text":  "Check landmark structure, heading order and accessible names"
+                                    },
+                                    {
+                                        "id":  "qa-a11y-02",
+                                        "text":  "Verify keyboard-only navigation and visible focus"
+                                    },
+                                    {
+                                        "id":  "qa-a11y-03",
+                                        "text":  "Check contrast and alternative text for informative media"
+                                    },
+                                    {
+                                        "id":  "qa-a11y-04",
+                                        "text":  "Test reduced-motion behaviour and 3D fallback"
+                                    },
+                                    {
+                                        "id":  "qa-a11y-05",
+                                        "text":  "Fix issues found and record remaining limitations"
+                                    }
+                                ],
+                      "brief":  "Audit landmarks, heading order, form labels, keyboard focus traps, contrast ratios, and prefers-reduced-motion behavior across the entire project. Record real checks executed.",
+                      "dependencies":  [
+                                           "qa-responsive"
+                                       ]
+                  },
+                  {
+                      "id":  "qa-performance",
+                      "phase":  "qa",
+                      "title":  "Frame budget, asset weight, and load optimization",
+                      "summary":  "Keep initial load light and interactions locked inside 16.6ms.",
+                      "output":  "Performance \u0026 asset audit",
+                      "tasks":  [
+                                    {
+                                        "id":  "qa-performance-01",
+                                        "text":  "Optimise large images and use correctly sized formats"
+                                    },
+                                    {
+                                        "id":  "qa-performance-02",
+                                        "text":  "Check lazy loading, font loading and script loading"
+                                    },
+                                    {
+                                        "id":  "qa-performance-03",
+                                        "text":  "Set meaningful titles, descriptions and social previews"
+                                    },
+                                    {
+                                        "id":  "qa-performance-04",
+                                        "text":  "Create relevant robots.txt and sitemap.xml when deploying"
+                                    },
+                                    {
+                                        "id":  "qa-performance-05",
+                                        "text":  "Review runtime requests, layout shifts and performance"
+                                    }
+                                ],
+                      "brief":  "Optimize sprites, images, fonts, and script execution. Eliminate layout thrashing, verify idle CPU usage is zero, and set accurate document metadata.",
+                      "dependencies":  [
+                                           "qa-a11y"
+                                       ]
+                  },
+                  {
+                      "id":  "qa-regression",
+                      "phase":  "qa",
+                      "title":  "Automated test suite \u0026 playtest regression",
+                      "summary":  "Prove every route, concurrency rule, and interaction holds.",
+                      "output":  "Passing test \u0026 playtest log",
+                      "tasks":  [
+                                    {
+                                        "id":  "qa-regression-01",
+                                        "text":  "Test every navigation route and outbound link"
+                                    },
+                                    {
+                                        "id":  "qa-regression-02",
+                                        "text":  "Check console errors and failed asset requests"
+                                    },
+                                    {
+                                        "id":  "qa-regression-03",
+                                        "text":  "Verify the optional 3D tour and exit/fallback paths"
+                                    },
+                                    {
+                                        "id":  "qa-regression-04",
+                                        "text":  "Inspect at least two browser engines when available"
+                                    },
+                                    {
+                                        "id":  "qa-regression-05",
+                                        "text":  "Document which tests ran and any untested areas"
+                                    }
+                                ],
+                      "brief":  "Execute the automated test suite and full browser/playtest pass. Verify zero console errors, zero broken asset requests, and accurate handling of conflict/error states.",
+                      "dependencies":  [
+                                           "qa-performance"
+                                       ]
+                  },
+                  {
+                      "id":  "qa-release",
+                      "phase":  "qa",
+                      "title":  "Release packaging and human sign-off",
+                      "summary":  "Ship with clean documentation, tags, and verified rollback.",
+                      "output":  "Release-ready repository",
+                      "tasks":  [
+                                    {
+                                        "id":  "qa-release-01",
+                                        "text":  "Audit repository tree for stray temp files, secrets, or dead assets"
+                                    },
+                                    {
+                                        "id":  "qa-release-02",
+                                        "text":  "Verify package scripts, deployment config, and relative paths"
+                                    },
+                                    {
+                                        "id":  "qa-release-03",
+                                        "text":  "Confirm README quickstart commands work from a fresh clone"
+                                    },
+                                    {
+                                        "id":  "qa-release-04",
+                                        "text":  "Verify every completed task holds human review approval in progress.json"
+                                    },
+                                    {
+                                        "id":  "qa-release-05",
+                                        "text":  "Tag or deploy only after explicit human sign-off"
+                                    }
+                                ],
+                      "brief":  "Perform final repository cleanup, verify README quickstart and LICENSE, confirm all tasks carry human review approval, and prepare the release commit.",
+                      "dependencies":  [
+                                           "qa-regression"
+                                       ]
+                  }
+              ]
 }

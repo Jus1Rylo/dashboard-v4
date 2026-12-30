@@ -1,23 +1,19 @@
-# Portfolio V4 — Architecture decisions
+# Fieldnotes — Architecture Decisions
 
-## Approved foundation
-- Portfolio V4 is an independent version. Preserve V2/V3 source and assets without modification.
-- Public-facing portfolio: semantic HTML5, modular CSS, and vanilla JavaScript ES6+, using static multi-page routes where needed.
-- Database and sign-in are not required for the portfolio. Do not introduce React, Next.js, or large animation libraries without a demonstrated need and human approval.
-- Preserve any existing optional 3D tour with a usable fallback; no invented case studies or outcomes.
-- Build order: Architecture & Setup → Design System → Core Layout → Page Sections → Case Studies → Polish & QA.
-- Deployment is subject to explicit human approval; no implicit push/deploy operations.
+## Foundation
+- **Repository owns the state:** `dashboard/roadmap.json` and `dashboard/progress.json` are the sole authoritative stores for phases, task definitions, implementation evidence, review status, and immutable audit history. Browser `localStorage` is never used as a state authority.
+- **Zero-dependency runtime:** Runs purely on Node.js `>= 20` standard-library modules (`node:http`, `node:fs`, `node:crypto`, `node:child_process`) with a semantic HTML5, modern CSS, and vanilla ES6+ browser workbench. No bundler, database, or external runtime package is required.
+- **General-purpose project schema:** Drop `dashboard/`, `server/`, `scripts/`, and the root docs into any web UI/UX, full-stack, or 2D / pixel-art game repository (`Godot 4`, `HTML5 Canvas`, or static web) and customize `dashboard/roadmap.json` for your build phases.
 
-## Dashboard state architecture
-- `dashboard/roadmap.json` defines phases, immutable task IDs, acceptance items (stable IDs), and task dependencies.
-- `dashboard/progress.json` is the only authoritative task-status, implementation evidence, review, decision, and history store.
-- `server/` is a Node.js standard-library loopback-only server. The dashboard UI reads live JSON through `/api/state` and writes via validated `/api/task` and `/api/review` requests.
-- Human and agent writes use revision + SHA-256 hash optimistic concurrency, a shared lock file, and same-directory atomic rename. All repository-aware agents must use `scripts/agent-update.mjs` rather than direct JSON overwrites.
-- Changes from external agents are pushed via server-sent events; browser polling provides a fallback. Browser `localStorage` is not used as a state store.
-- The server is for **trusted local development only**, not intended for public deployment or multi-user remote access. Do not expose the local write API to the internet.
+## Concurrency & Security Architecture
+- `dashboard/roadmap.json` defines build phases, stable step IDs, stable acceptance-check IDs, deliverables, and upstream step dependencies.
+- `dashboard/progress.json` tracks task status (`todo | progress | done`), verified checks, notes, agent implementation evidence (`summary`, `filesChanged`, `tests`, `issues`, `commitRef`), `humanReview` (`pending | approved | changes_requested`), and append-only `history`.
+- `server/app.mjs` binds strictly to `127.0.0.1` (loopback only), enforces strict `'self'` Content-Security-Policy headers, and rejects cross-origin modification requests.
+- Every write acquires an exclusive lock file (`progress.json.lock`), verifies `expectedRevision` + full-file `SHA-256` `expectedHash` (rejecting stale writes with `HTTP 409 Conflict`), and commits atomically via `fsync` + same-directory `rename`.
+- External file updates made by CLI agents stream live to open browser tabs via Server-Sent Events (`/api/events`) with a 2.5-second polling fallback.
+- Human review decisions (`/api/review`), backup imports (`/api/import`), and status resets (`/api/reset`) require the ephemeral `X-Human-Review-Key` printed in the local server terminal at startup. Coding agents cannot set or overwrite `humanReview`, and any subsequent code/evidence edit automatically resets `humanReview` back to `pending` while preserving prior review events in `history`.
 
-## Commit association convention
-- An agent records `commitRef: "task:<task-id>"` in progress **before** committing.
-- The same commit MUST contain the code changes, the `progress.json` update, and a commit-message trailer `Task-ID: <task-id>`.
-- The server resolves that trailer through local Git history when the human selects “Inspect commit”. This avoids embedding a commit's own SHA-1/SHA-256 ID in its own contents.
-- If a commit is not present or no `.git` directory exists, the UI displays the unresolved reference truthfully.
+## Commit Association Convention
+- Before committing, an agent records `commitRef: "task:<step.id>"` in `dashboard/progress.json` via `scripts/agent-update.mjs`.
+- The Git commit includes both the implementation changes and `dashboard/progress.json`, carrying the commit trailer `Task-ID: <step.id>`.
+- `/api/commit?taskId=<step.id>` resolves the real commit hash, diff stats, and GitHub commit link dynamically from local Git history without requiring self-referential hashes.

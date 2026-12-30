@@ -18,7 +18,7 @@ async function boot(root){
  const {server,reviewKey,store}=createApp(root);
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base=`http://127.0.0.1:${server.address().port}`;
- return {base,reviewKey,store,close:()=>new Promise(resolve=>server.close(resolve))};
+ return {base,reviewKey,store,close:()=>new Promise(resolve=>{server.close(resolve);server.closeAllConnections?.()})};
 }
 async function get(base,uri='/api/state'){const r=await fetch(base+uri);return {status:r.status,data:await r.json()}}
 async function send(base,uri,method,body,key){const r=await fetch(base+uri,{method,headers:{'Content-Type':'application/json',...(key?{'X-Human-Review-Key':key}:{})},body:JSON.stringify(body)});return {status:r.status,data:await r.json()}}
@@ -27,9 +27,9 @@ function agentDone(s,id='arch-audit'){
  const step=s.roadmap.steps.find(x=>x.id===id);
  return {status:'done',checks:Object.fromEntries(step.tasks.map(t=>[t.id,true])),summary:'Implemented and verified file-backed changes.',filesChanged:['index.html','dashboard/progress.json'],commitRef:`task:${id}`,tests:[{name:'node --test',result:'passed',details:'Test executed successfully'}],issues:[]};
 }
-function cleanup(root){fs.rmSync(root,{recursive:true,force:true})}
+function cleanup(root){try{fs.rmSync(root,{recursive:true,force:true})}catch{}}
 
-test('serves original dashboard assets and validated repository roadmap/progress; no localStorage authority',async t=>{
+test('serves dashboard assets and validated repository roadmap/progress; no localStorage authority',async t=>{
  const root=fixture();const app=await boot(root);t.after(async()=>{await app.close();cleanup(root)});
  for(const uri of ['/dashboard/','/dashboard/dashboard.css','/dashboard/dashboard.js']){const r=await fetch(app.base+uri);assert.equal(r.status,200);assert.ok((await r.text()).length>500)}
  const {data,status}=await get(app.base);assert.equal(status,200);assert.equal(data.roadmap.steps.length,27);assert.equal(Object.keys(data.progress.records).length,27);assert.equal(data.revision,0);
@@ -39,13 +39,13 @@ test('serves original dashboard assets and validated repository roadmap/progress
 test('human task edits use atomic repository writes and persist across server restart',async t=>{
  const root=fixture();let app=await boot(root);
  const s=(await get(app.base)).data;
- const updated=await send(app.base,'/api/task','PATCH',args(s,'arch-audit',{notes:'Decision: preserve original UI; no database'}));
- assert.equal(updated.status,200);assert.equal(updated.data.progress.records['arch-audit'].notes,'Decision: preserve original UI; no database');
+ const updated=await send(app.base,'/api/task','PATCH',args(s,'arch-audit',{notes:'Decision: preserve baseline; zero dependencies'}));
+ assert.equal(updated.status,200);assert.equal(updated.data.progress.records['arch-audit'].notes,'Decision: preserve baseline; zero dependencies');
  assert.equal(updated.data.revision,1);
  assert.equal(fs.existsSync(path.join(root,'dashboard/progress.json.lock')),false);
  assert.deepEqual(fs.readdirSync(path.join(root,'dashboard')).filter(n=>n.endsWith('.tmp')),[]);
  await app.close();app=await boot(root);t.after(async()=>{await app.close();cleanup(root)});
- const reloaded=(await get(app.base)).data;assert.equal(reloaded.revision,1);assert.equal(reloaded.progress.records['arch-audit'].notes,'Decision: preserve original UI; no database');
+ const reloaded=(await get(app.base)).data;assert.equal(reloaded.revision,1);assert.equal(reloaded.progress.records['arch-audit'].notes,'Decision: preserve baseline; zero dependencies');
 });
 
 test('rejects stale/concurrent edits instead of silently losing updates',async t=>{
@@ -66,7 +66,7 @@ test('external atomic edits are visible in API and streamed via SSE',async t=>{
  const root=fixture(),app=await boot(root);t.after(async()=>{await app.close();cleanup(root)});
  const raw=fs.readFileSync(path.join(root,'dashboard/progress.json'),'utf8');const doc=JSON.parse(raw);
  const old=(await get(app.base)).data;
- const text='Changed outside the browser';doc.records['arch-audit'].notes=text; // revision intentionally unchanged to test digest
+ const text='Changed outside the browser';doc.records['arch-audit'].notes=text;
  const tmp=path.join(root,'dashboard','.progress.external.tmp');fs.writeFileSync(tmp,JSON.stringify(doc,null,2)+'\n');fs.renameSync(tmp,path.join(root,'dashboard/progress.json'));
  const updated=(await get(app.base)).data;assert.equal(updated.progress.records['arch-audit'].notes,text);assert.notEqual(updated.hash,old.hash);
  const stale=await send(app.base,'/api/task','PATCH',args(old,'arch-audit',{notes:'do not overwrite'}));assert.equal(stale.status,409);
@@ -110,7 +110,7 @@ test('context-aware prompts derive true docs, dependencies, issues and acceptanc
  const root=fixture(),app=await boot(root);t.after(async()=>{await app.close();cleanup(root)});
  const response=await get(app.base,'/api/context?taskId=layout-header');assert.equal(response.status,200);
  const context=response.data;assert.equal(context.task.title,'Header / responsive navigation');assert.ok(context.dependencies.some(d=>d.step.id==='layout-document'));
- assert.match(context.architecture,/Portfolio V4/);assert.match(context.design,/Geist/);assert.match(context.agents,/Mandatory instructions/);
+ assert.match(context.architecture,/Fieldnotes/);assert.match(context.design,/Galley Workbench/);assert.match(context.agents,/Mandatory instructions/);
  assert.ok(context.task.tasks.every(t=>t.id&&t.text));
  const missing=await get(app.base,'/api/context?taskId=__NOPE__');assert.equal(missing.status,422);
 });

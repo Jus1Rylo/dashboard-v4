@@ -1,132 +1,106 @@
-# FIELDNOTES V2 — Repository-backed Website Build Dashboard
+# Fieldnotes — Repository-Backed Multi-Agent Build & Review Workbench
 
-A complete, local, no-dependency build dashboard based on the original FIELDNOTES design. **The repository owns the state.** Codex, Antigravity and other repository-aware agents update the same records that the human browser interface reads. No localStorage, database, third-party service, account or build step is needed.
+A local, zero-dependency build coordination and human-review workbench for software, UI/UX, and 2D game repositories. **The Git repository owns all state.** AI coding agents (Claude Code, Codex, Antigravity) and human developers read and update the same tracked JSON records (`dashboard/roadmap.json` and `dashboard/progress.json`) enforced by SHA-256 optimistic concurrency and session-gated human sign-off.
 
-## Requirements
+No `node_modules`, database, cloud account, `localStorage` state, or build step is required.
 
-- Node.js **20 or newer**, with npm (no packages to install).
-- A local machine with this folder extracted. Git is recommended to associate real commits with tasks, but the dashboard works before a Git repository exists.
+## Quickstart
 
-## Start — Windows PowerShell
+Requires **Node.js 20 or newer**.
 
-```powershell
-cd path\to\fieldnotes-repo-dashboard
-node --version
+```bash
+git clone https://github.com/Jus1Rylo/dashboard-v4.git
+cd dashboard-v4
 npm start
 ```
 
-Open **http://127.0.0.1:4173/dashboard/** in your browser. Keep the PowerShell window open while working. The server prints a **HUMAN REVIEW KEY**; copy it only when the browser asks you to approve work, request changes, import progress or reset statuses. The key is generated at startup and not saved to the repository or browser storage.
+Open **http://127.0.0.1:4173/dashboard/** in your browser.
 
-On macOS or Linux, use `cd /path/to/fieldnotes-repo-dashboard && npm start`. Stop with `Ctrl+C`.
+At startup, the terminal prints a session-only **`HUMAN REVIEW KEY`**. Keep that terminal running—the browser prompts for the key only when you approve an agent's completed task, request changes, import a backup, or reset statuses.
 
-To run automated validation:
+Run the automated test suite (`node:test`, zero dependencies):
 
-```sh
+```bash
 npm test
 ```
 
-The app has no `node_modules` or runtime dependencies. `npm install` is not required.
+## Why Fieldnotes Exists
 
-## How it works
+When multiple AI coding agents work inside a repository, plain Markdown checklists break down: concurrent runs overwrite each other silently, and agents mark tasks "done" before a human has verified the UI or playtested the build.
 
-- `dashboard/roadmap.json` defines 6 phases, 27 stable-ID steps, 119 stable-ID acceptance checks, scope and dependencies.
-- `dashboard/progress.json` is authoritative for implementation state, checks, notes, evidence, commit reference, human review and immutable task history. Initially every task is To Do and pending human review; no work is falsely claimed as complete.
-- `dashboard/index.html`, `dashboard/dashboard.css` and `dashboard/dashboard.js` preserve the original FIELDNOTES layout, navigation, filters, focus-next, prompt preview/copy, responsive behaviour and progress indicator.
-- `server/app.mjs` exposes the dashboard and a same-origin API bound to `127.0.0.1` only. The browser receives external agent changes through server-sent events and also polls every 2.5 seconds if the stream is unavailable.
-- All writes are validated and performed using a lock file, optimistic revision + full-file SHA-256 hash and atomic same-directory `rename`. A stale write gets HTTP `409 Conflict` and is **not applied**. The UI presents an explicit **Refresh repository** or **Reload & retry my edit** choice.
-- Only the human review, import and reset API endpoints accept a session-only review key. Agents cannot change `humanReview` through the task API or CLI. **Important:** Agents with unrestricted OS access can still tamper with files; treat the workflow, review key, and Git audit as operational protection, not a cryptographic security sandbox.
-- The dashboard can run without an existing Git repository, but commit inspection will show that the reference is unresolved until an actual matching commit exists.
+Fieldnotes solves this with four repository-native primitives:
 
-### Using the dashboard
+1. **Optimistic SHA-256 Concurrency (`HTTP 409 Conflict`):** Every browser or CLI write must supply the current integer `revision` and full-file `SHA-256` digest of `dashboard/progress.json`, guarded by a lock file and atomic temp-file rename. Stale writes are rejected rather than silently merged.
+2. **Evidence-Gated `Done` Status:** A task cannot be marked `done` unless all stable acceptance checks are `true`, `summary` and `filesChanged` are recorded, `commitRef` is set, and at least one verification test passed with zero failures.
+3. **Human-in-the-Loop Sign-Off (`humanReview`):** Agents cannot touch `humanReview` via the CLI or `/api/task`. Only a human holding the ephemeral terminal review key can stamp `approved` or `changes_requested` via `/api/review`—and any later code/evidence edit automatically resets `humanReview` back to `pending`.
+4. **Trailer-Based Git Commit Resolution:** Agents record `"commitRef": "task:<step-id>"` before committing with trailer `Task-ID: <step-id>`. The workbench resolves the live commit hash, diff stats, patch preview, and GitHub link directly from Git history.
 
-1. Select a build phase in the sidebar (on mobile use the phase selector).
-2. Expand a task card and use the status buttons, stable acceptance checklist, and notes field. Notes automatically save through the server.
-3. Choose **Copy prompt** or **Preview prompt** to get a live, task-specific agent prompt. Prompts read actual `ARCHITECTURE.md`, `DESIGN.md`, `AGENTS.md`, task dependencies, acceptance criteria, current status, notes and issues from the repo each time.
-4. After agents update the implementation, inspect the **Implementation evidence** section: summary, changed files, verification results, issues, and commit marker. Choose **Inspect commit** to resolve a matching local Git commit and, when an origin GitHub remote exists, open it in GitHub.
-5. Approve or request changes using the human review dialog and the review key from the server terminal. Approval is separate from `status: done`.
-6. **Export backup** downloads the exact progress JSON. **Import** can restore a matching progress document, preserving the existing audit trail. **Reset progress statuses** clears statuses and checks while preserving evidence and audit history; both actions require the human review key.
+## Workbench Layout
 
-## Agent workflow — Codex / Antigravity
+- **Repository Command Ledger:** Displays the live project title, `rev · sha256` concurrency token (click to copy snapshot info), Server-Sent Events sync status, `Focus next` jump action, and JSON snapshot export/import.
+- **Operational Triage Strip:** Immediately surfaces tasks **Awaiting Human Sign-Off**, **Active / In-Progress Work** (plus the next unblocked step), and overall check verification progress above the fold—no decorative hero banners.
+- **Bilateral Spec-vs-Proof Task Sheets:** Each task opens into a paired **Galley Specification** column (status controls, acceptance checklist with stable IDs, dependency chips) beside its **Proof & Sign-Off Slip** (agent implementation summary, changed files, test pass/fail badges, Git commit diff inspector, human review stamp controls, working notes, and live context-aware agent prompt generator).
 
-**Agents MUST read `AGENTS.md` first.** Both agents need access to the same repository working tree, or a Git clone that is regularly synchronised via commit/push/pull. If the agents operate in separate clones, files will not magically update until their Git changes are exchanged.
+## Agent CLI Workflow
 
-Check the current concurrency token before implementing:
+1. **Read current concurrency token:**
 
-```sh
+```bash
 npm run agent:snapshot
 ```
 
-Example output (values are illustrative):
-
-```json
-{"revision":0,"hash":"<sha256 from command>","taskIds":["arch-audit","arch-files"]}
-```
-
-After completing **and verifying** task `layout-header`, prepare a JSON patch file (e.g. `header-update.json`) with truthful evidence:
+2. **Prepare a truthful evidence patch (`patch.json`):**
 
 ```json
 {
   "status": "done",
   "checks": {
-    "layout-header-01": true,
-    "layout-header-02": true,
-    "layout-header-03": true,
-    "layout-header-04": true,
-    "layout-header-05": true
+    "arch-audit-01": true,
+    "arch-audit-02": true,
+    "arch-audit-03": true,
+    "arch-audit-04": true
   },
-  "summary": "Implemented and verified the responsive header in the existing portfolio.",
-  "filesChanged": ["index.html", "css/components.css", "js/navigation.js", "dashboard/progress.json"],
-  "commitRef": "task:layout-header",
+  "summary": "Audited baseline modules, routes, and rollback procedure.",
+  "filesChanged": ["ARCHITECTURE.md", "dashboard/progress.json"],
+  "commitRef": "task:arch-audit",
   "tests": [
-    {"name":"Responsive navigation interaction test", "result":"passed", "details":"Only use this when the test was really executed."}
+    { "name": "npm test", "result": "passed", "details": "10/10 node:test checks green" }
   ],
   "issues": []
 }
 ```
 
-Only include files that **actually** changed and checks actually verified. Run:
+3. **Apply atomically with revision and SHA-256 hash:**
 
-```sh
-node scripts/agent-update.mjs --task layout-header --patch-file header-update.json --revision <revision-from-snapshot> --hash <hash-from-snapshot>
+```bash
+node scripts/agent-update.mjs --task arch-audit --patch-file patch.json --revision <rev> --hash <sha256>
 ```
 
-If the command reports a conflict, read the latest snapshot and reconcile; **never force-write progress.json**. The CLI will never accept an agent update with `humanReview`.
+4. **Commit code and `dashboard/progress.json` together:**
 
-Finally, include both the code and `dashboard/progress.json` in **the same commit**, using a trailer:
-
-```sh
-git add index.html css/ js/ dashboard/progress.json
-git commit -m "Implement responsive portfolio header" -m "Task-ID: layout-header"
+```bash
+git add ARCHITECTURE.md dashboard/progress.json
+git commit -m "Document baseline architecture audit" -m "Task-ID: arch-audit"
 ```
 
-**Commit-ref rule:** `"commitRef":"task:layout-header"` is saved before the commit; after committing the server resolves it using `git log --grep='Task-ID: layout-header'`. No self-referential Git hash is embedded in the commit. If multiple commits concern the same task, commit inspection chooses the latest matching one. The `history` list retains previous updates and review decisions.
-
-## API reference (local use only)
+## HTTP API (Loopback `127.0.0.1` Only)
 
 | Route | Method | Purpose |
-|---|---|---|
-| `/api/state` | GET | Current roadmap, progress, revision, SHA-256 token |
-| `/api/events` | GET | Server-sent events when source files change |
-| `/api/context?taskId=...` | GET | Real repo docs + task/dependency context for prompts |
-| `/api/commit?taskId=...` | GET | Resolve recorded task commit from local Git history |
-| `/api/task` | PATCH | Update task status, checks or notes (no humanReview) |
-| `/api/review` | POST | Human-only approval or changes request; key required |
-| `/api/import` | POST | Human-only validated backup import; key required |
-| `/api/reset` | POST | Human-only status reset preserving audit history; key required |
+| :--- | :--- | :--- |
+| `/api/state` | `GET` | Current roadmap, progress, `revision`, and `SHA-256` tokens |
+| `/api/events` | `GET` | Server-Sent Events stream on `roadmap.json` / `progress.json` changes |
+| `/api/context?taskId=...` | `GET` | Live `ARCHITECTURE.md`, `DESIGN.md`, `AGENTS.md`, task & dependency context |
+| `/api/commit?taskId=...` | `GET` | Resolve recorded `Task-ID` commit, diff stats, and patch preview from Git |
+| `/api/task` | `PATCH` | Update task status, checks, or notes (`humanReview` forbidden) |
+| `/api/review` | `POST` | Human-only approval or change request (`X-Human-Review-Key` required) |
+| `/api/import` | `POST` | Human-only validated backup import preserving local audit trail |
+| `/api/reset` | `POST` | Human-only status/checklist reset preserving historical audit trail |
 
-A modifying request must include `expectedRevision` (integer) and `expectedHash` (full file SHA-256 from `/api/state`). Stale tokens are rejected as HTTP 409. The API never silently merges stale writes. HTTP 403 is returned when a human-only operation lacks the review key. Malformed or invalid documents are rejected rather than silently replaced.
+## Safety & Scope Boundaries
 
-## Project integration
+- **Local trusted workbench:** The HTTP server binds exclusively to `127.0.0.1`. Do not expose the write API directly to untrusted public networks.
+- **Operational review gate:** The session review key prevents accidental or automated agent self-approval via the CLI/API; treat it alongside Git diff review as operational workflow enforcement rather than an OS-level sandbox against unrestricted local processes.
 
-This ZIP is the complete **dashboard application**, not a replacement for your portfolio's existing website files. To manage `portfolio-v4` in its own Git repo, copy the delivered `dashboard/`, `server/`, `scripts/`, `tests/`, `package.json`, `AGENTS.md` and the documentation files into the **portfolio repository root** and run `npm start` there. Merge `AGENTS.md` with any existing agent rules. Leave `portfolio-v2` and `portfolio-v3` intact. The server uses its own current project root as the repository root.
+## License
 
-The included `ARCHITECTURE.md` and `DESIGN.md` capture the previously discussed Portfolio V4 decisions. Update them through the same Git workflow when you approve design changes. The task prompts always read the newest versions.
-
-## Limitations / expected boundaries
-
-- **Local trusted tool:** the HTTP write API binds to `127.0.0.1`. Do not publish it publicly or use it for untrusted multi-user remote access.
-- **Same repository required:** automatic refresh detects changes to files on the server's local disk. Separate clones require normal Git push/pull before updates appear.
-- **Review key:** this lightweight human gate is not strong OS-level protection against agents that can control the machine, read the server process, or edit files directly. Use trusted agents and Git review history.
-- **File locking:** cooperating writers must use the supplied CLI/API. Arbitrary noncooperating processes that ignore locks may still race in a narrow interval; the SHA check detects stale changes before the transaction and the mandatory agent workflow prevents this in normal operation.
-- **Git commit link:** the dashboard resolves an actual commit after you commit it. An uncommitted task marker is displayed as unresolved; no hashes are fabricated.
-- **Static file opening:** opening `dashboard/index.html` via `file://` does not work, intentionally. Run `npm start` so browser changes can reach the repository through validated API calls.
+Licensed under the [MIT License](./LICENSE).
